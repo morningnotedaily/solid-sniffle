@@ -1,0 +1,57 @@
+modules:
+  jira:projectPage:
+    - key: threadline-project-page
+      resource: project-page
+      render: native
+      resolver:
+        function: project-resolver
+      title: Threadline
+      icon: resource:icons;icon.svg
+  jira:issuePanel:
+    - key: threadline-issue-panel
+      resource: issue-panel
+      render: native
+      resolver:
+        function: issue-resolver
+      title: Threadline decisions
+      icon: resource:icons;icon.svg
+  function:
+    - key: project-resolver
+      handler: resolvers/project.handler
+    - key: issue-resolver
+      handler: resolvers/issue.handler
+    - key: comment-capture
+      handler: triggers/on-comment.handler
+    - key: nightly-refresh
+      handler: triggers/nightly.handler
+  trigger:
+    - key: threadline-comment-capture
+      function: comment-capture
+      events:
+        - avi:jira:created:comment
+  scheduledTrigger:
+    - key: threadline-nightly-refresh
+      function: nightly-refresh
+      interval: day
+resources:
+  - key: project-page
+    path: src/frontend/project-page.jsx
+  - key: issue-panel
+    path: src/frontend/issue-panel.jsx
+  - key: icons
+    path: icons
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  compatibility:
+    jira:
+      required: true
+  id: ari:cloud:ecosystem::app/b19caa20-5fe9-459c-a208-3bdd6f936dd8
