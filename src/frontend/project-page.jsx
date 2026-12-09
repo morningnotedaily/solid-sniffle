@@ -415,7 +415,10 @@ const App = () => {
                       colorAccessor="key"
                       valueAccessor="value"
                       labelAccessor="key"
-                      height={200}
+                      width={300}
+                      height={240}
+                      innerRadius={62}
+                      outerRadius={98}
                       hideMenu
                     />
                   ) : null}

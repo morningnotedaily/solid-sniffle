@@ -60,7 +60,15 @@ export function ingestComment(project, issueKey, comment, { source = 'comment' }
       author: comment.author,
       createdAt: comment.created ? Date.parse(comment.created) : Date.now()
     });
-    if (isDuplicate(project.decisions, decision)) continue;
+    if (isDuplicate(project.decisions, decision)) {
+      // Repair rows captured from events that arrived without author details.
+      const existing = project.decisions.find((d) => d.id === decision.id);
+      if (existing && (!existing.authorName || existing.authorName === 'Unknown') && decision.authorName !== 'Unknown') {
+        existing.authorName = decision.authorName;
+        existing.authorId = decision.authorId;
+      }
+      continue;
+    }
     project.decisions.push(decision);
     added += 1;
   }

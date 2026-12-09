@@ -7,6 +7,10 @@ watcher that captures decisions the moment a comment is posted.
 
 > Codegeist 2026 entry · Apps for Software Teams category.
 
+![Threadline decision ledger](docs/ledger.png)
+
+![Reverse decisions highlighted](docs/at-risk.png)
+
 ## The problem
 
 Teams do not lose context because nobody wrote it down. They lose it because the record is spread across

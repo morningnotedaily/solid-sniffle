@@ -129,7 +129,7 @@ const App = () => {
               {decisions.length ? `${decisions.length} decision${decisions.length === 1 ? '' : 's'} on this issue` : 'No decisions yet'}
             </Text>
           </Inline>
-          {atRisk > 0 ? <Tag text={`${atRisk} need review`} color="red" /> : null}
+          {atRisk > 0 ? <Tag text={`${atRisk} ${atRisk === 1 ? 'needs' : 'need'} review`} color="red" /> : null}
         </Inline>
 
         {error ? (
