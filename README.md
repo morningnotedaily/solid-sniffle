@@ -6,6 +6,8 @@ gone stale. It is a Forge app for Jira Cloud: a project-page ledger, an issue-pa
 watcher that captures decisions the moment a comment is posted.
 
 > Codegeist 2026 entry · Apps for Software Teams category.
+>
+> Demo video: https://youtu.be/8xNCB66E4k4
 
 ![Threadline decision ledger](docs/ledger.png)
 
